@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almanaque Biotônico Fontoura</title>
+    <style>
+        /* ==========================================================================
+           ESTILOS BASE - DESIGN MODERNO PARA O ALMANAQUE (SEM TRANSIÇÕES)
+           ========================================================================== */
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background-color: #f4f6f8; /* Cinza claro limpo */
+            color: #2b3a42;
+        }
+
+        /* sc_samuel_container: Centralizador principal do layout */
+        .sc_samuel_container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           CABEÇALHO E ELEMENTOS DE DESTAQUE (AUTOR E SITE)
+           ========================================================================== */
+
+        .sc_samuel_header_projeto {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        #sc_samuel_titulo_principal {
+            font-size: 2.4rem;
+            color: #1b4d3e; /* Verde clássico do frasco */
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #sc_samuel_sub_ano {
+            font-size: 1.2rem;
+            color: #c49a45; /* Dourado/Âmbar vintage */
+            margin: 0 0 20px 0;
+            font-weight: 600;
+        }
+
+        .sc_samuel_creditos_autor {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .sc_samuel_creditos_autor p {
+            margin: 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .sc_samuel_area_acao {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* sc_samuel_btn_transformar: Redesenhado como Label clicável (Sem JS) */
+        #sc_samuel_btn_transformar {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background-color: #1b4d3e;
+            color: #ffffff;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+            user-select: none;
+        }
+
+        #sc_samuel_btn_transformar:hover {
+            background-color: #12352b; /* Troca imediata e seca, sem transition */
+        }
+
+        /* ==========================================================================
+           GRID E CARDS (ESTRUTURA REUTILIZADA DA AV1)
+           ========================================================================== */
+
+        .sc_samuel_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .sc_samuel_card_perfil {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #ebeeef;
+            text-align: left;
+        }
+
+        .sc_samuel_card_perfil h3 {
+            color: #1b4d3e;
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-left: 4px solid #c49a45;
+            padding-left: 10px;
+        }
+
+        #sc_samuel_avatar, #sc_samuel_avatar_88 {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        #sc_samuel_txt_nome {
+            font-size: 1.4rem;
+            color: #1b4d3e;
+            margin: 10px 0;
+        }
+
+        /* ==========================================================================
+           LÓGICA PURE CSS: LOGICA DE ALTERNÂNCIA (CHECKBOX HACK)
+           ========================================================================== */
+
+        /* Quando o checkbox invisível estiver marcado (:checked), altera instantaneamente os elementos irmãos */
+
+        /* 1. Altera cores do tema do site (Substitui o modo herói antigo) */
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container {
+            --bg-cards: #1f2937;
+            --text-color: #f3f4f6;
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container .sc_samuel_card_perfil {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            border-color: #374151;
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container #sc_samuel_titulo_principal {
+            color: #3b82f6; /* Título azul na segunda edição */
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container .sc_samuel_card_perfil h3 {
+            color: #f3f4f6;
+            border-left-color: #3b82f6;
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container #sc_samuel_btn_transformar {
+            background-color: #3b82f6; /* Botão fica azul */
+        }
+
+        /* 2. Alterna a exibição dos conteúdos e das imagens (Esconde 1982 e mostra 1988) */
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container .sc_samuel_conteudo_82 {
+            display: none !important;
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container .sc_samuel_conteudo_88 {
+            display: block !important;
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container #sc_samuel_avatar {
+            display: none !important;
+        }
+
+        #sc_samuel_controle_estado:checked ~ .sc_samuel_container #sc_samuel_avatar_88 {
+            display: block !important;
+        }
+
+        /* ==========================================================================
+           MEDIA QUERIES - RESPONSIVIDADE
+           ========================================================================== */
+
+        @media (max-width: 768px) {
+            .sc_samuel_grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 20px 10px;
+            }
+            #sc_samuel_titulo_principal {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body id="sc_samuel_body_site">
+
+    <!-- Checkbox invisível que controlará a troca de edições pelo CSS -->
+    <input type="checkbox" id="sc_samuel_controle_estado" style="display: none;">
+
+    <!-- sc_samuel_container: Centralizador principal do projeto -->
+    <div class="sc_samuel_container">
+        
+        <!-- Cabeçalho Principal Exigido pelo Enunciado -->
+        <header class="sc_samuel_header_projeto">
+            <h1 id="sc_samuel_titulo_principal">Almanaque Biotônico Fontoura</h1>
+            <p id="sc_samuel_sub_ano">Edições Históricas em Destaque: <span id="sc_samuel_txt_ano">1982 e 1988</span></p>
+            
+            <!-- Linha de Créditos Obrigatória: Desenvolvedor e Designer -->
+            <div class="sc_samuel_creditos_autor">
+                <p>Desenvolvido por: <strong>Samuel da Silva</strong></p>
+                <p>Curso: <strong>Análise e Desenvolvimento de Sistemas (ADS) - Santa Casa</strong></p>
+            </div>
+        </header>
+
+        <!-- Área de Ação: O botão agora é uma tag 'label' vinculada ao checkbox acima -->
+        <div class="sc_samuel_area_acao">
+            <label for="sc_samuel_controle_estado" id="sc_samuel_btn_transformar">Alternar Edição do Almanaque</label>
+        </div>
+
+        <!-- sc_samuel_grid: Organização dos cards de conteúdo extraído -->
+        <div class="sc_samuel_grid">
+            
+            <!-- Card Principal: Destaque da Capa -->
+            <div class="sc_samuel_card_perfil">
+                <!-- Imagem da Edição de 1982 (Padrão) -->
+                <img id="sc_samuel_avatar" src="imagem1.jpg" alt="Almanaque 1982">
+                <!-- Imagem da Edição de 1988 (Oculta por padrão no CSS) -->
+                <img id="sc_samuel_avatar_88" src="imagem3.jpg" alt="Almanaque 1988" style="display: none;">
+                
+                <!-- Blocos de texto alternáveis por CSS -->
+                <div class="sc_samuel_conteudo_82">
+                    <h2 id="sc_samuel_txt_nome">Biotônico na Copa do Mundo</h2>
+                    <p><strong>Contexto:</strong> <span id="sc_samuel_txt_idade">Copa do Mundo-82</span></p>
+                </div>
+                <div class="sc_samuel_conteudo_88" style="display: none;">
+                    <h2>Almanaque Fontoura 1988</h2>
+                    <p><strong>Contexto:</strong> Edição Histórica 1988</p>
+                </div>
+            </div>
+
+            <!-- Card Sobre: Conteúdo extraído das páginas originais -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Sobre a Edição</h3>
+                <p class="sc_samuel_conteudo_82" id="sc_samuel_txt_bio">Esta edição especial traz a cobertura e o apoio da Fontoura direto do Estádio do Real Madri durante a grande campanha de 1982.</p>
+                <p class="sc_samuel_conteudo_88" style="display: none;">Destaque especial na capa para a atleta brasileira 'Mônica' vestindo o kimono oficial com o patch do Brasil, conquistando a medalha de ouro e ostentando a faixa preta.</p>
+            </div>
+
+            <!-- Card Dados Históricos / Preferências -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Dados Históricos</h3>
+                <div class="sc_samuel_conteudo_82">
+                    <p><strong>Item Promovido:</strong> <span id="sc_samuel_txt_comida">Suplemento Fontoura</span></p>
+                    <p><strong>Moeda/Valor da Época:</strong> <span id="sc_samuel_txt_hobbys">Edição com distribuição nacional</span></p>
+                </div>
+                <div class="sc_samuel_conteudo_88" style="display: none;">
+                    <p><strong>Item Promovido:</strong> Almanaque Fontoura 1988</p>
+                    <p><strong>Moeda/Valor da Época:</strong> Destaque e homenagem ao Judô Nacional</p>
+                </div>
+            </div>
+
+            <!-- Card Extra 1: Identificação de Destaques Especiais -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Foco Editorial</h3>
+                <p class="sc_samuel_conteudo_82" id="sc_samuel_txt_time">Esporte Nacional & Saúde</p>
+                <p class="sc_samuel_conteudo_88" style="display: none;">Artes Marciais & Olimpismo</p>
+            </div>
+
+            <!-- Card Extra 2: Localização / Instituição -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Local de Referência</h3>
+                <p class="sc_samuel_conteudo_82" id="sc_samuel_txt_faculdade">Estádio do Real Madri / Acervo Histórico Fontoura</p>
+                <p class="sc_samuel_conteudo_88" style="display: none;">Confederação Brasileira de Judô / Edição de 1988</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
